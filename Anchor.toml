@@ -1,0 +1,21 @@
+[toolchain]
+package_manager = "yarn"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+oracle_price_validator = "JCePdxEnrseLznC1S6JoebPrgNM2ENAhiBMruMDEJTa2"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[test]
+startup_wait = 5000
+
+[scripts]
+test = "solana-test-validator --reset -q > /tmp/solana-test-validator.log 2>&1 & sleep 3; npx ts-mocha -p ./tsconfig.json -t 1000000 programs/oracle-price-validator/tests/**/*.ts; pkill -f solana-test-validator || true"
+
+[hooks]
